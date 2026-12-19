@@ -65,7 +65,6 @@ catalogs:
   unihelper:
     '@uni-helper/plugin-uni': ^0.1.0
   unocss:
-    '@unocss/core': 66.0.0
     unocss: 66.0.0
   vue:
     '@vue/runtime-core': 3.4.21

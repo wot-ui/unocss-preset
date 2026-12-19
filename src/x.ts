@@ -1,4 +1,4 @@
-import type { Preset, Rule } from '@unocss/core'
+import type { Preset, Rule } from 'unocss'
 import tokens from './generated/x-tokens.json'
 
 const aliases = { primary: 'primary-6', success: 'success-main', warning: 'warning-main', danger: 'danger-main' } as const

@@ -1,11 +1,11 @@
-import { createGenerator } from '@unocss/core'
+import { createGenerator, defineConfig } from 'unocss'
 import { describe, expect, it } from 'vitest'
 import { presetWot as classic } from '../src'
 import { presetWot } from '../src/x'
 
 describe('uni-app x', () => {
   it('resolves both palettes without root selectors or variables', async () => {
-    const uno = await createGenerator({ presets: [presetWot()] })
+    const uno = await createGenerator(defineConfig({ presets: [presetWot()] }))
     const { css, matched } = await uno.generate('wot-text-text-main wot-dark-bg-filled-oppo wot-border-border-main wot-text-primary wot-text-unknown')
     expect(matched.size).toBe(4)
     expect(css).toContain('color:#1D1F29')
@@ -27,11 +27,11 @@ describe('uni-app x', () => {
     expect(() => presetWot({ colors: { dark: { primary: 'var(--brand)' } } })).toThrow()
   })
   it('maps X sizes and keeps the classic preset isolated', async () => {
-    const uno = await createGenerator({ presets: [presetWot()] })
+    const uno = await createGenerator(defineConfig({ presets: [presetWot()] }))
     const { css } = await uno.generate('wot-text-body-main wot-rounded-md wot-px-main wot-mt-tight')
     for (const value of ['font-size:14px', 'line-height:20px', 'border-radius:4px', 'padding-left:10px', 'padding-right:10px', 'margin-top:8px'])
       expect(css).toContain(value)
-    const legacy = await createGenerator({ presets: [classic()] })
+    const legacy = await createGenerator(defineConfig({ presets: [classic()] }))
     expect((await legacy.generate('wot-text-primary')).css).toContain('var(--wot-primary-6)')
   })
 })

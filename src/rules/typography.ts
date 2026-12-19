@@ -1,4 +1,4 @@
-import type { Rule } from '@unocss/core'
+import type { Rule } from 'unocss'
 import { TYPOGRAPHY_MAP } from '../maps'
 
 export function createTypographyRules(prefix: string): Rule[] {

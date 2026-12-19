@@ -1,4 +1,4 @@
-import type { Preflight } from '@unocss/core'
+import type { Preflight } from 'unocss'
 import { BASE_CSS_VARS, DARK_CSS_VARS, LIGHT_CSS_VARS } from './generated/css-vars'
 
 export function createPreflights(): Preflight[] {

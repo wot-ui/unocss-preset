@@ -1,4 +1,4 @@
-import type { Rule } from '@unocss/core'
+import type { Rule } from 'unocss'
 import { createColorRules } from './color'
 import { createFontWeightRules } from './font-weight'
 import { createOpacityRules } from './opacity'

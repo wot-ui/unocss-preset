@@ -1,4 +1,4 @@
-import type { Rule } from '@unocss/core'
+import type { Rule } from 'unocss'
 import { OPACITY_MAP } from '../maps'
 
 export function createOpacityRules(prefix: string): Rule[] {

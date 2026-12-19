@@ -1,4 +1,4 @@
-import type { Rule } from '@unocss/core'
+import type { Rule } from 'unocss'
 import { PADDING_MAP } from '../maps'
 
 const PADDING_PROPERTY_MAP: Record<string, string[]> = {

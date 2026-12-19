@@ -1,4 +1,4 @@
-import type { Rule } from '@unocss/core'
+import type { Rule } from 'unocss'
 import { BASE_COLOR_MAP, SEMANTIC_COLOR_MAP } from '../maps'
 
 const COLOR_UTILITY_MAP: Record<string, string> = {

@@ -1,4 +1,4 @@
-import type { Rule } from '@unocss/core'
+import type { Rule } from 'unocss'
 import { RADIUS_MAP } from '../maps'
 
 export function createRadiusRules(prefix: string): Rule[] {

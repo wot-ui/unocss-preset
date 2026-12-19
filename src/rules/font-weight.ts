@@ -1,4 +1,4 @@
-import type { Rule } from '@unocss/core'
+import type { Rule } from 'unocss'
 import { FONT_WEIGHT_MAP } from '../maps'
 
 export function createFontWeightRules(prefix: string): Rule[] {

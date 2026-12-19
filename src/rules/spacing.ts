@@ -1,4 +1,4 @@
-import type { Rule } from '@unocss/core'
+import type { Rule } from 'unocss'
 import { SPACING_MAP } from '../maps'
 
 const MARGIN_PROPERTY_MAP: Record<string, string[]> = {

@@ -1,4 +1,4 @@
-import type { Preset } from '@unocss/core'
+import type { Preset } from 'unocss'
 import {
   BASE_COLOR_MAP,
   SEMANTIC_COLOR_MAP,
