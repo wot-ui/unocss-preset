@@ -2,6 +2,31 @@
 
 专为 wot-ui 打造的 UnoCSS 预设，内置主题变量、语义色、间距、圆角、字重、透明度、描边和排版相关原子类规则。
 
+## uni-app x
+
+在 UnoCSS 配置中选择同包的 X 入口。默认入口使用 CSS 变量，X 入口按需生成静态单类规则，两者应择一使用。
+
+```ts
+import { presetWot } from '@wot-ui/unocss-preset/x'
+import { defineConfig } from 'unocss'
+
+export default defineConfig({
+  content: { pipeline: { include: [/\.(vue|uvue)($|\?)/] } },
+  presets: [presetWot({
+    colors: { light: { primary: '#2655CD' }, dark: { primary: '#91ACFF' } },
+  })],
+})
+```
+
+```vue
+<text class="wot-text-body-main wot-p-main" :class="dark ? 'wot-dark-text-primary' : 'wot-text-primary'">标题</text>
+```
+
+- 在模板中写完整类名。由应用切换深浅色，避免依赖祖先选择器、媒体查询或 CSS 变量。
+- 颜色支持 `text`、`bg`、`border`，例如 `wot-bg-filled-oppo`、`wot-dark-text-text-main`、`wot-border-border-main`。可覆盖两套语义色，使用十六进制或 transparent。支持自定义非空 `prefix`。
+- 尺寸支持内外边距及方向、圆角与排版，例如 `wot-px-main`、`wot-mt-tight`、`wot-rounded-md`、`wot-text-title-main`。范围见 [X 主题快照](src/generated/x-tokens.json)。无全局预设样式，组件主题仍由应用配置。
+- 默认值来自 @wot-ui/x 2.5.1。维护者运行 `node scripts/generate-x-tokens.mjs <已安装的 @wot-ui/x 目录>` 更新并审核快照。消费端无需引入主题生成工具。
+
 ## 这是什么
 
 `@wot-ui/unocss-preset` 是一个给 `UnoCSS` 使用的预设包，目标是把 `wot-ui` 的设计 token 和主题变量映射成可直接使用的原子类。

@@ -9,3 +9,5 @@
   SPACING_MAP: object
   STROKE_MAP: object
   TYPOGRAPHY_MAP: object
+./x:
+  presetWot: function
